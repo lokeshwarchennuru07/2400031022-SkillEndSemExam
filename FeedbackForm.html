@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Feedback Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <form id="feedbackForm" class="card">
+      <h1>Student Feedback Form</h1>
+      <p class="subtitle">Your feedback helps us improve teaching quality.</p>
+
+      <!-- Student Info -->
+      <div class="form-group">
+        <label for="studentName">Student Name <span class="required">*</span></label>
+        <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required />
+        <small class="error-message" id="nameError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="studentEmail">Email <span class="required">*</span></label>
+        <input type="email" id="studentEmail" name="studentEmail" placeholder="name@example.com" required />
+        <small class="error-message" id="emailError"></small>
+      </div>
+
+      <!-- Course Info -->
+      <div class="form-group">
+        <label for="course">Course / Subject <span class="required">*</span></label>
+        <input type="text" id="course" name="course" placeholder="e.g., Data Structures" required />
+        <small class="error-message" id="courseError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="facultyName">Faculty Name</label>
+        <input type="text" id="facultyName" name="facultyName" placeholder="e.g., Dr. Ramesh" />
+      </div>
+
+      <!-- Ratings -->
+      <div class="form-group">
+        <label>Overall Rating <span class="required">*</span></label>
+        <div class="rating-group">
+          <label><input type="radio" name="rating" value="1" /> 1</label>
+          <label><input type="radio" name="rating" value="2" /> 2</label>
+          <label><input type="radio" name="rating" value="3" /> 3</label>
+          <label><input type="radio" name="rating" value="4" /> 4</label>
+          <label><input type="radio" name="rating" value="5" /> 5</label>
+        </div>
+        <small class="error-message" id="ratingError"></small>
+      </div>
+
+      <!-- Feedback Text -->
+      <div class="form-group">
+        <label for="comments">Feedback / Suggestions <span class="required">*</span></label>
+        <textarea
+          id="comments"
+          name="comments"
+          rows="4"
+          placeholder="Write your feedback here..."
+          required
+        ></textarea>
+        <small class="error-message" id="commentsError"></small>
+      </div>
+
+      <!-- File Upload -->
+      <div class="form-group">
+        <label for="attachment">Upload Supporting File (optional)</label>
+        <p class="hint">You can upload screenshots, assignment files, etc. (PDF, DOC, DOCX, JPG, PNG)</p>
+        <input
+          type="file"
+          id="attachment"
+          name="attachment"
+          accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
+        />
+        <small id="fileInfo" class="file-info"></small>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-group">
+        <button type="submit" class="btn primary">Submit Feedback</button>
+        <button type="reset" class="btn secondary" id="resetBtn">Reset</button>
+      </div>
+
+      <!-- Success Message -->
+      <p id="successMessage" class="success-message" hidden>
+        ✅ Thank you! Your feedback has been recorded (demo only – no real upload).
+      </p>
+    </form>
+
+    <!-- Preview of Submitted Data (Front-end Only) -->
+    <div id="previewCard" class="card preview" hidden>
+      <h2>Submitted Feedback (Preview)</h2>
+      <p><strong>Name:</strong> <span id="previewName"></span></p>
+      <p><strong>Email:</strong> <span id="previewEmail"></span></p>
+      <p><strong>Course:</strong> <span id="previewCourse"></span></p>
+      <p><strong>Faculty:</strong> <span id="previewFaculty"></span></p>
+      <p><strong>Rating:</strong> <span id="previewRating"></span> / 5</p>
+      <p><strong>Comments:</strong></p>
+      <p id="previewComments"></p>
+      <p><strong>File:</strong> <span id="previewFile"></span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
